@@ -48,6 +48,9 @@ namespace Step1_Student
 								students = await StudentsLoader.Load(file);
 								Console.WriteLine("加载完成");
 								break;
+							case CommandTypeEnum.test:
+								Test();
+								break;
 							case CommandTypeEnum.exit:
 								throw new ExitCommandException();
 						}
@@ -131,6 +134,10 @@ namespace Step1_Student
 				Console.WriteLine("请先使用 load 命令加载数据。");
 			}
 		}
+		private static void Test()
+		{
+			Console.WriteLine("这是一条测试信息。");
+		}
 	}
 	public class Student
 	{
@@ -149,6 +156,7 @@ namespace Step1_Student
 		group,
 		top,
 		load,
+		test,
 		exit
 	}
 	public class ExitCommandException : Exception
@@ -210,6 +218,8 @@ namespace Step1_Student
 					return new InputCommand(CommandTypeEnum.load);
 				case "exit":
 					return new InputCommand(CommandTypeEnum.exit);
+				case "test":
+					return new InputCommand(CommandTypeEnum.test);
 				default:
 					throw new ArgumentException("非法的输入命令");
 			}
